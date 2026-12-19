@@ -4,11 +4,11 @@ Variance Line Chart combining actual values, reference baseline, and embedded va
 
 #### Option A: Variance Area
 
-<img width="100%" alt="image" src="https://github.com/user-attachments/assets/e6a442a2-b009-422a-aa71-4cf59887a228" />
+<img width="100%" alt="Variance line chart with shaded variance area" src="https://github.com/user-attachments/assets/e6a442a2-b009-422a-aa71-4cf59887a228" />
 
 #### Option B: Variance Bars
 
-<img width="100%" alt="image" src="https://github.com/user-attachments/assets/fafe37af-4a80-48fa-b8a0-bd22307e0cdb" />
+<img width="100%" alt="Variance line chart with variance bars" src="https://github.com/user-attachments/assets/fafe37af-4a80-48fa-b8a0-bd22307e0cdb" />
 
 ### Functionalities
 
@@ -67,15 +67,9 @@ DATATABLE (
 
 **⚠ IMPORTANT**
 
-Before running these DAX Query View codes in steps 3 and 5 make sure the 'MeasuresTable' in the code has the same name as your table where you want to save the measures. 
+In an editable destination model, update the sample table and measure references to match your model. In DAX Query View, select **Update model: Add new measure** above each new definition, or review the changes and select **Update model with changes** to apply them together. The second option can also overwrite existing measures.
 
-‼️ This is crucial to make everything work smoothly: if your measures table is called 'Tables for Measures', for example, follow these steps:
-
-- Rename the 'MeasuresTable' of the template you just downloaded into 'Tables for Measures'
-- Change the codes below replacing 'MeasuresTable' with 'Tables for Measures'
-- Run these codes in your model to add the measures.
-
-Following these steps you avoid the mismatch between the template and your model. 
+**Run** only executes a query; it does not save any measures. If you want to test the definitions as a query, add an `EVALUATE` statement. You can also use **New measure** to create each measure individually, using only `Measure name = expression`.
 
 💡 Pro Tip: at this stage you can rename the table and the fields used in the x-axis in the template (e.g., calendar table and its column names), as they are named in your model. This helps in faster synch later. 
 
@@ -101,14 +95,14 @@ DEFINE
 Guidelines
 - These measures are based on the parameter table we created earlier.
 - The structure is set so that when the parameter is used in a slicer, the correct measure is displayed based on the selection.
-- In our template we set in the parameter the possibility to switch between Total Sales ($) and Total Qty Sold, therefore for both metrics we need Actual and SPLY.
-- Replace the 4 sample measures of the template ([Total Sales $], [Total Sales Qty], [SPLY Sales $], [SPLY Sales Qty]) with your measures that you have referenced in the parameter table.
+- In our template we set in the parameter the possibility to switch between Total Sales ($) and Total Qty Sold, therefore for both metrics we need Actual and Target.
+- Replace the 4 sample measures of the template ([Total Sales $], [Total Sales Qty], [SPLY Sales $], [SPLY Sales Qty]) with your own measures. The two SPLY measures are the sample inputs for Target.
 
 Here you can see the column "Measure" of the parameter table used in the slicer for selecting what measure to display
 
-<img width="380" height="385" alt="image" src="https://github.com/user-attachments/assets/60e5da8b-3c1e-412d-a323-60e191a542cb" />
+<img width="380" height="385" alt="Metric selector slicer" src="https://github.com/user-attachments/assets/60e5da8b-3c1e-412d-a323-60e191a542cb" />
 
-This slicer will allow you to switch between metrics (in the template example between Total Sales $ and Total Sales Qty), and for each metric see Actual vs. SPLY.
+This slicer will allow you to switch between metrics (in the template example between Total Sales $ and Total Sales Qty), and for each metric see Actual vs. Target.
 
 Single-measure note:
 
@@ -136,7 +130,7 @@ DEFINE
 
 Since you can decide to move from $ to count and vice versa, by switching measures, we need to set up a dynamic formatting for both measures, based on whether the selected measure is a $ or a count.
 
-<img width="1040" height="219" alt="image" src="https://github.com/user-attachments/assets/6ca589ea-2d66-48a4-b4d3-7b2a10f84177" />
+<img width="1040" height="219" alt="Power BI measure formatting settings" src="https://github.com/user-attachments/assets/6ca589ea-2d66-48a4-b4d3-7b2a10f84177" />
 
 In the measure formatting options, choose dynamic. This lets you write a conditional formatting for the measure, based on the type of measure you are calling using the parameter.
 
@@ -220,7 +214,7 @@ Guidelines:
 │  └─ Variance_Line_Chart_ColorWhite
 │
 ├─ 📁 1. Metrics Automatic
-│  ├─ Δ % vs. SPLY
+│  ├─ Δ % vs. Target
 │
 └─ 📁 1. Metrics to Modify
    ├─ Actual

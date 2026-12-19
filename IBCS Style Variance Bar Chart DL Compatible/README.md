@@ -4,7 +4,7 @@ IBCS integrated variance bar chart combining ranked absolute values with embedde
 
 #### Visual Preview
 
-<img width="870" height="636" alt="image" src="https://github.com/user-attachments/assets/85f96e67-a0a5-48a3-be89-ad1d5e88faf1" />
+<img width="870" height="636" alt="Integrated variance bar chart preview" src="https://github.com/user-attachments/assets/85f96e67-a0a5-48a3-be89-ad1d5e88faf1" />
 
 
 ### Functionalities
@@ -64,15 +64,9 @@ DATATABLE (
 
 **⚠ IMPORTANT**
 
-Before running these DAX Query View codes in steps 3, 4 and 5 make sure the 'MeasuresTable' in the code has the same name as your table where you want to save the measures. 
+In an editable destination model, update the sample table and measure references to match your model. In DAX Query View, select **Update model: Add new measure** above each new definition, or review the changes and select **Update model with changes** to apply them together. The second option can also overwrite existing measures.
 
-‼️ This is crucial to make everything work smoothly: if your measures table is called 'Tables for Measures', for example, follow these steps:
-
-- Rename the 'MeasuresTable' of the template you just downloaded into 'Tables for Measures'
-- Change the codes below replacing 'MeasuresTable' with 'Tables for Measures'
-- Run these codes in your model to add the measures.
-
-Following these steps you avoid the mismatch between the template and your model. 
+**Run** only executes a query; it does not save any measures. If you want to test the definitions as a query, add an `EVALUATE` statement. You can also use **New measure** to create each measure individually, using only `Measure name = expression`.
 
 💡 Pro Tip: at this stage you can rename the table and the fields used in the y-axis in the template (e.g., dim_products and its product_name), as they are named in your model. This helps in faster synch later. 
 
@@ -107,7 +101,7 @@ Guidelines
 
 Here you can see the column "Measure" of the parameter table used in the slicer for selecting what measure to display
 
-<img width="380" height="385" alt="image" src="https://github.com/user-attachments/assets/60e5da8b-3c1e-412d-a323-60e191a542cb" />
+<img width="380" height="385" alt="Metric selector slicer" src="https://github.com/user-attachments/assets/60e5da8b-3c1e-412d-a323-60e191a542cb" />
 
 This slicer will allow you to switch between metrics (in the template example between Total Sales $ and Total Sales Qty), and for each metric see Actual vs. SPLY.
 
@@ -405,13 +399,13 @@ Below the only control measure to be amended:
 
 MEASURE 'MeasuresTable'[IBCS_Bar_Chart_Δ_Baseline_Positive] = 
 MAXX(
-    ALLSELECTED(dim_products), -- <-- your dim column you use in the y axis of the chart
+    ALLSELECTED(dim_products), -- <-- the dimension table that contains the field used on the chart’s Y-axis
     MAX([Actual], [SPLY])
 ) * 2.8
 ```
 
 Guidelines:
-- You need to substitute the template's column with the actual column you want to display on the y-axis. 
+- In `ALLSELECTED(dim_products)`, replace `dim_products` with the dimension table that contains the field you use on the Y-axis. Use **New measure** for this example and enter it as `Measure name = expression`.
 
 Now you just need to create the measures below without changing them:
 
@@ -545,7 +539,7 @@ Guidelines:
 
 **⚙️ Step 6: Bring in the Bar Chart**
 
-You need to go to the .pbix file you downloaded at the beginning, and copy and paste the column chart into your report.
+You need to go to the .pbix file you downloaded at the beginning, and copy and paste the bar chart into your report.
 
 All should work correctly. 
 
@@ -563,13 +557,13 @@ After completing the six steps, your IBCS-style bar chart should be fully functi
 
 This template offers maximum flexibility: you can control which measures appear on each report page by either hiding them from the slicer or selecting a single measure using the Measure column of the IBCS-Column-Chart-Measures-Selector as a visual-level filter. This is very important because if you have different topics in one model, you can build only one measure selector in the model and then, in each page you can decide what "allow" the users to see. Also, the measures selector might come handy also for other visuals.
 
-Replicating this template in your own report is quick: depending on the number of measures, it should take no more than 5–10 minutes. Once set up, the template ensures a consistent IBCS-compliant visual design while allowing seamless scalability for additional measures and future analyses.
+Replicating this template in your own report is quick: depending on the number of measures, it should take no more than 5–10 minutes. Once set up, the template ensures a consistent IBCS-style visual design while allowing seamless scalability for additional measures and future analyses.
 
 The only limitations are: 
 
-- The need of re-mapping the measures as they break using Direct Lake.
+- If a copied measure is missing or points to the wrong field, reconnect it to the correct measure in your report.
 - The need to fine-tune the colors of the bars and variance indicators depending on your report theme, as color settings cannot be fully automated via the measure-based color logic. This can easily be corrected using the IBCS theme included with the template.
-- The need of fine tuning data labels after re-mappinng the measures.
+- If you change a data-label binding, check that the labels still show the expected values and formatting.
 - Adjust or remove your TopN at visual level.
 
 Please let me know in case of bugs and/or improvements, I am very open to have some cooperations.

@@ -4,11 +4,11 @@ Layered IBCS analytical column chart combining absolute values, absolute varianc
 
 #### Over Time
 
-<img width="100%" alt="image" src="https://github.com/user-attachments/assets/24aa62aa-1f3a-415a-b4ec-0af5b2b55c19" />
+<img width="100%" alt="Multi-tier column chart over time" src="https://github.com/user-attachments/assets/24aa62aa-1f3a-415a-b4ec-0af5b2b55c19" />
 
 #### Categories
 
-<img width="100%" alt="image" src="https://github.com/user-attachments/assets/276a8442-08ea-439f-9879-9d86d1ff7b7d" />
+<img width="100%" alt="Multi-tier column chart by category" src="https://github.com/user-attachments/assets/276a8442-08ea-439f-9879-9d86d1ff7b7d" />
 
 ### Functionalities
 
@@ -70,15 +70,9 @@ DATATABLE (
 
 **⚠ IMPORTANT**
 
-Before running these DAX Query View codes in steps 3 and 5 make sure the 'MeasuresTable' in the code has the same name as your table where you want to save the measures. 
+In an editable destination model, update the sample table and measure references to match your model. In DAX Query View, select **Update model: Add new measure** above each new definition, or review the changes and select **Update model with changes** to apply them together. The second option can also overwrite existing measures.
 
-‼️ This is crucial to make everything work smoothly: if your measures table is called 'Tables for Measures', for example, follow these steps:
-
-- Rename the 'MeasuresTable' of the template you just downloaded into 'Tables for Measures'
-- Change the codes below replacing 'MeasuresTable' with 'Tables for Measures'
-- Run these codes in your model to add the measures.
-
-Following these steps you avoid the mismatch between the template and your model. 
+**Run** only executes a query; it does not save any measures. If you want to test the definitions as a query, add an `EVALUATE` statement. You can also use **New measure** to create each measure individually, using only `Measure name = expression`.
 
 💡 Pro Tip: at this stage you can rename the table and the fields used in the x-axis in the template (e.g., calendar table and its column names), as they are named in your model. This helps in faster synch later. 
 
@@ -108,7 +102,7 @@ Guidelines
 
 Here you can see the column "Measure" of the parameter table used in the slicer for selecting what measure to display
 
-<img width="380" height="385" alt="image" src="https://github.com/user-attachments/assets/60e5da8b-3c1e-412d-a323-60e191a542cb" />
+<img width="380" height="385" alt="Metric selector slicer" src="https://github.com/user-attachments/assets/60e5da8b-3c1e-412d-a323-60e191a542cb" />
 
 This slicer will allow you to switch between metrics (in the template example between Total Sales $ and Total Sales Qty), and for each metric see Actual vs. SPLY.
 
@@ -139,7 +133,7 @@ DEFINE
 
 Since you can decide to move from $ to count and vice versa, by switching measures, we need to set up a dynamic formatting for both measures, based on whether the selected measure is a $ or a count.
 
-<img width="1040" height="219" alt="image" src="https://github.com/user-attachments/assets/6ca589ea-2d66-48a4-b4d3-7b2a10f84177" />
+<img width="1040" height="219" alt="Power BI measure formatting settings" src="https://github.com/user-attachments/assets/6ca589ea-2d66-48a4-b4d3-7b2a10f84177" />
 
 In the measure formatting options, choose dynamic. This lets you write a conditional formatting for the measure, based on the type of measure you are calling using the parameter.
 
@@ -247,7 +241,7 @@ This template offers maximum flexibility: you can control which measures appear 
 
 You can also choose between time-based trends or Actual vs. SPLY comparisons for specific categories.
 
-Replicating this template in your own report is quick: depending on the number of measures, it should take no more than 5–10 minutes. Once set up, the template ensures a consistent IBCS-compliant visual design while allowing seamless scalability for additional measures and future analyses.
+Replicating this template in your own report is quick: depending on the number of measures, it should take no more than 5–10 minutes. Once set up, the template ensures a consistent IBCS-style visual design while allowing seamless scalability for additional measures and future analyses.
 
 The only limitations are: 
 

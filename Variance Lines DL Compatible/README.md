@@ -4,11 +4,11 @@ Direct Lake–optimized Variance Line Chart combining actual values, reference b
 
 #### Option A: Variance Area
 
-<img width="100%" alt="image" src="https://github.com/user-attachments/assets/772571fd-f7eb-4ec9-bc8f-a3b2c7be736d" />
+<img width="100%" alt="DL-compatible variance line chart with shaded variance area" src="https://github.com/user-attachments/assets/772571fd-f7eb-4ec9-bc8f-a3b2c7be736d" />
 
 #### Option B: Variance Bars
 
-<img width="100%" alt="image" src="https://github.com/user-attachments/assets/13e886aa-5492-49a2-af4f-bad81810927e" />
+<img width="100%" alt="DL-compatible variance line chart with variance bars" src="https://github.com/user-attachments/assets/13e886aa-5492-49a2-af4f-bad81810927e" />
 
 ### Functionalities
 
@@ -67,15 +67,9 @@ DATATABLE (
 
 **⚠ IMPORTANT**
 
-Before running these DAX Query View codes in steps 3, 4 and 5 make sure the 'MeasuresTable' in the code has the same name as your table where you want to save the measures. 
+In an editable destination model, update the sample table and measure references to match your model. In DAX Query View, select **Update model: Add new measure** above each new definition, or review the changes and select **Update model with changes** to apply them together. The second option can also overwrite existing measures.
 
-‼️ This is crucial to make everything work smoothly: if your measures table is called 'Tables for Measures', for example, follow these steps:
-
-- Rename the 'MeasuresTable' of the template you just downloaded into 'Tables for Measures'
-- Change the codes below replacing 'MeasuresTable' with 'Tables for Measures'
-- Run these codes in your model to add the measures.
-
-Following these steps you avoid the mismatch between the template and your model. 
+**Run** only executes a query; it does not save any measures. If you want to test the definitions as a query, add an `EVALUATE` statement. You can also use **New measure** to create each measure individually, using only `Measure name = expression`.
 
 💡 Pro Tip: at this stage you can rename the table and the fields used in the x-axis in the template (e.g., calendar table and its column names), as they are named in your model. This helps in faster synch later. 
 
@@ -101,15 +95,15 @@ DEFINE
 Guidelines
 - These measures are based on the parameter table we created earlier.
 - The structure is set so that when the parameter is used in a slicer, the correct measure is displayed based on the selection.
-- In our template we set in the parameter the possibility to switch between Total Sales ($) and Total Qty Sold, therefore for both metrics we need Actual and SPLY.
-- Replace the 4 sample measures of the template ([Total Sales $], [Total Sales Qty], [SPLY Sales $], [SPLY Sales Qty]) with your measures that you have referenced in the parameter table.
-- Once created, format Actual and SPLY as Decimal.
+- In our template we set in the parameter the possibility to switch between Total Sales ($) and Total Qty Sold, therefore for both metrics we need Actual and Target.
+- Replace the 4 sample measures of the template ([Total Sales $], [Total Sales Qty], [SPLY Sales $], [SPLY Sales Qty]) with your own measures. The two SPLY measures are the sample inputs for Target.
+- Once created, format Actual and Target as Decimal.
 
 Here you can see the column "Measure" of the parameter table used in the slicer for selecting what measure to display
 
-<img width="380" height="385" alt="image" src="https://github.com/user-attachments/assets/60e5da8b-3c1e-412d-a323-60e191a542cb" />
+<img width="380" height="385" alt="Metric selector slicer" src="https://github.com/user-attachments/assets/60e5da8b-3c1e-412d-a323-60e191a542cb" />
 
-This slicer will allow you to switch between metrics (in the template example between Total Sales $ and Total Sales Qty), and for each metric see Actual vs. SPLY.
+This slicer will allow you to switch between metrics (in the template example between Total Sales $ and Total Sales Qty), and for each metric see Actual vs. Target.
 
 Single-measure note:
 
@@ -138,7 +132,7 @@ DEFINE
 
 Since you can decide to move from $ to count and vice versa, by switching measures, we need to set up a dynamic formatting for both measures, based on whether the selected measure is a $ or a count.
 
-However, in reports that are consuming models in Direct Lake mode the dynamic formatting creates issues. Therefore we need to create measures to dynamically display values in the Data Labels.
+In my original Direct Lake tests, dynamic formatting didn’t consistently give me the labels I wanted. I used separate measures to format the label text while keeping the values plotted in the chart numeric. You can use these label measures to control currency, quantities, K/M/B abbreviations, and decimal precision, even if your model supports native dynamic format strings.
 
 Here the Labels Format measures to create:
 
@@ -253,12 +247,12 @@ SWITCH (
 
 
 
-MEASURE 'MeasuresTable'[Δ_%_vs_SPLY_Format] = 
-VAR _delta = [Actual] - [SPLY]
+MEASURE 'MeasuresTable'[Δ_%_vs_Target_Format] =
+VAR _delta = [Actual] - [Target]
 VAR _pct =
     DIVIDE(
         _delta,
-        [SPLY],
+        [Target],
         BLANK()
     )
 RETURN
@@ -329,7 +323,7 @@ Guidelines:
 
 You need to go to the .pbix file you downloaded at the beginning, and copy and paste the line chart into your report.
 
-The measures references in the visual will be now broken as this is what happens in report using Direct Lake.
+After pasting the visual, check its measure bindings. If a measure is missing or points to the wrong field, use the mapping below to reconnect it to the correct measure in your report. If all bindings are correct, leave them as they are.
 
 You need to fix them substituting the broken measures as in the following places:
 
@@ -361,8 +355,8 @@ Replicating this template in your own report is quick: depending on the number o
 
 The only limitations are: 
 
-- The need of re-mapping the measures as they break using Direct Lake.
+- If a copied measure is missing or points to the wrong field, reconnect it to the correct measure in your report.
 - The need to fine-tune the colors of the lines and variance bars/areas depending on your report theme, as color settings cannot be fully automated via the measure-based color logic. This can easily be corrected using the IBCS theme included with the template.
-- The need of fine tuning data labels after re-mappinng the measures.
+- If you change a data-label binding, check that the labels still show the expected values and formatting.
 
 Please let me know in case of bugs and/or improvements, I am very open to have some cooperations.
